@@ -113,7 +113,9 @@ def plot_dbscan(embedding, db_labels):
     fig, ax = _dark_fig(10, 6)
 
     unique_labels = sorted(set(db_labels))
-    cmap = plt.cm.get_cmap('tab20', max(len(unique_labels) - 1, 1))
+    import matplotlib
+    n_colors = max(len(unique_labels) - 1, 1)
+    cmap = matplotlib.colormaps['tab20'].resampled(n_colors)
 
     for i, lbl in enumerate(unique_labels):
         mask = db_labels == lbl
